@@ -121,7 +121,7 @@ masternodelist full 49.234.37.251
 }
 ```
 
-获取**SWMTK**开头的 token: SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377
+获取**SWMTKN**开头的 token: SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377
 
 ##### 3)设置闲时挖矿
 
