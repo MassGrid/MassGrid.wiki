@@ -26,7 +26,7 @@ ssd/hdd: 60G
 
 docker分区(sda4) 200G
 
-![分区配置](./image-20190711104200431.png)
+![分区配置](https://github.com/MassGrid/MassGrid/blob/master/docker/img/dockeredge1.jpeg)
 
 ### 2、安装NVIDIA驱动和CUDA
 
@@ -56,7 +56,7 @@ sudo /home/mgd/nvidia/cuda_10.0.130_410.48_linux.run --no-opengl-libs --driver -
 nvidia-smi 
 ```
 
-![image-20190711112645454](./image-20190711112645454.png)
+![image-20190711112645454](https://github.com/MassGrid/MassGrid/blob/master/docker/img/dockeredge2.png)
 
 可以看到驱动已经安装成功
 
