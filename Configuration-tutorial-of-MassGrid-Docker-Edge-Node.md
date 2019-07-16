@@ -136,7 +136,7 @@ sudo python dockerConfig.py -all -pf -miner "eth" -addr "0xff6514c44f4D3AFeEFDFc
 
 -addr 闲时挖矿地址
 
--revence mgd收款地址
+-revenue mgd收款地址
 
 -dev docker分区
 
