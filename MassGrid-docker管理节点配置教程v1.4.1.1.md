@@ -79,7 +79,9 @@ nohup sudo ./prizesd --db-server mongodb://localhost:27017/docker --rpc-server l
 
 ```
 --rpc-username 设置为massgrid.conf rpcuser的值
+
 --rpc-password 设置为massgrid.conf rpcpassword的值
+
 --time-Scale-Statement 30 设置结算时长 30分钟
 
 ### 4、配置 dockerprice.conf
