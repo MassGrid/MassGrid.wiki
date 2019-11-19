@@ -116,7 +116,7 @@ gpu NVIDIA_P106_400_3G 30
 
 ```shell
 massgrid-cli docker listprice #查看价格单
-massgrid-cli docker setprice cpu intel_i3 9.8
+massgrid-cli docker setprice cpu Intel_CPU 9.8
 massgrid-cli docker setprice NVIDIA_P104_100_4G 40
 ```
 
