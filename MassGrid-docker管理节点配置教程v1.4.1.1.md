@@ -74,7 +74,6 @@ sudo service mongod start
 ```
 wget https://github.com/wanyvic/prizes/releases/download/v1.2/prizes.tar.gz
 tar zxvf prizes.tar.gz
-cd prizes
 nohup sudo ./prizesd --db-server mongodb://localhost:27017/docker --rpc-server localhost:9442 --rpc-username name --rpc-password pwd --time-Scale-Statement 30 -D -l debug >>debug.log &
 
 ```
