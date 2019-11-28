@@ -116,9 +116,11 @@ gpu NVIDIA_P106_400_3G 30
 调用massgrid-cli 进行在线更改价格
 
 ```shell
-./massgrid-cli docker listprice #查看价格单
+# 查看价格单
+./massgrid-cli docker listprice
+# 修改价格
 ./massgrid-cli docker setprice cpu Intel_CPU 9.8
-./massgrid-cli docker setprice NVIDIA_P104_100_4G 40
+./massgrid-cli docker setprice gpu NVIDIA_P104_100_4G 40
 ```
 
 ##### 2)更改主节点租用手续费率
