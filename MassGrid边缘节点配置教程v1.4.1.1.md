@@ -1,5 +1,7 @@
 ## MassGrid边缘节点配置教程v1.4.1.1
 
+### 基本要求
+
 准备 1台带有NVIDIA显卡机器
 系统：ubuntu16.04
 
@@ -11,52 +13,62 @@ Memory: ddr3 4G
 
 Gpu: P106-100
 
-ssd/hdd: 60G
+### 前言
 
+##### 设置主要分两步
 
-### 1、安装NVIDIA驱动和CUDA
+1. 矿机安装对应的 nvidia 显卡驱动
+2. 安装并配置docker 节点，加入 docker swarm 集群 (关于docker swarm 介绍可以自动搜索相关信息)
+
+### 1. 安装NVIDIA驱动和CUDA
 
 ##### 1)下载CUDA10.0文件
 
 [下载地址](https://developer.nvidia.com/compute/cuda/10.0/Prod/local_installers/cuda_10.0.130_410.48_linux)
 
-将下载后的文件 放到 $HOME/nvidia 目录下
+将下载后的文件 放到 `~/nvidia` 目录下， `~`表示用户家目录
 
-以下用户以mgd ，驱动文件为cuda_10.0.130_410.48_linux.run为例
+以下教程，将以驱动文件 `cuda_10.0.130_410.48_linux.run`为例
 
 ##### 2) 禁用 nouveau
 
 ```shell
 echo "blacklist nouveau" | sudo tee -a /etc/modprobe.d/blacklist.conf
 sudo update-initramfs -u
-#最后sudo reboot 重启机器
+#最后 重启机器
 sudo reboot
 ```
 
 ##### 3) 按ctrl + alt +F1 进入tty1
 
 ```shell
-sudo service lightdm stop #停止桌面
-sudo /home/mgd/nvidia/cuda_10.0.130_410.48_linux.run --no-opengl-libs --driver --silent
+ #停止桌面
+sudo service lightdm stop
 #安装驱动和cuda
+sudo ~/nvidia/cuda_10.0.130_410.48_linux.run --no-opengl-libs --driver --silent
+# 查看显卡驱动
 nvidia-smi 
 ```
 
+如图可以看到驱动已经安装成功
+
 ![image-20190711112645454](https://github.com/MassGrid/MassGrid/blob/master/docker/img/dockeredge2.png)
 
-可以看到驱动已经安装成功
-
 ```shell
-sudo service lightdm start #恢复桌面
+ #恢复桌面
+sudo service lightdm start
 ```
 
-### 2、安装docker
+### 2. 安装docker
 
-使用ubuntu16.04的一键脚本安装docker 
+使用 ubuntu16.04 的一键脚本安装 docker 
 
 ```shell
+# 下载
 wget https://raw.githubusercontent.com/wanyvic/DockerImageBase/master/docker_install.sh
+# 添加执行权限
 chmod +x docker_install.sh
+# 执行安装
 sudo ./docker_install.sh
 
 ##执行成功则可以看到具体的docker信息
@@ -83,9 +95,9 @@ Server:
 
 
 
-### 3、配置文件接入主节点
+### 3. 配置文件接入主节点
 
-#####  1) 下载一键配置脚本
+##### 1) 下载一键配置脚本
 
 ```shell
 wget https://raw.githubusercontent.com/wanyvic/DockerImageBase/master/dockerConfig.py
@@ -93,43 +105,74 @@ wget https://raw.githubusercontent.com/wanyvic/DockerImageBase/master/setDockerT
 chmod +x setDockerToken.sh
 ```
 
-##### 2)配置接入主节点 token
+##### 2) 配置接入主节点 token
 
-以接入主节点ip 49.234.37.251为例
+以接入主节点 ip 49.234.37.251 为例
 
-MassGrid 控制台输出
+MassGrid 本地钱包客户端 控制台执行如下
 
 ```
 masternodelist full 49.234.37.251
+```
 
+结果如下:
+
+```
 {
   "95558da5ca304ddb43743cdea4c2ea9957f32de6f5f9ac5ba082d5fd71268e60-0": "           ENABLED 70031 M9jqzZUg3NRNCbSWZxhJyYny4sasYVHH1f 1562815853  1291335 1562794970 181503 49.234.37.251:9443 8 1 6 10061 302383360 SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377"
 }
 ```
 
-获取**SWMTKN**开头的 token: SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377
+获取**SWMTKN**开头的 token: 
 
-##### 3)设置闲时挖矿
+```
+SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377
+```
+
+##### 3) 设置闲时挖矿
+
+###### 手动下载安装相关镜像 
+
+具体镜像可以访问  [hub docker](https://hub.docker.com/), 搜索 massgrid
 
 ```shell
-#demo1
+# 下载自动挖矿的镜像
+docker pull massgrid/10.0-autominer-ubuntu16.04
+# 下载监控镜像
+docker pull massgrid/10.0-ubuntu16.04-proxy
+# 
+```
+
+###### 一键脚本
+
+功能: 
+
+​	1. 设置 docker 相关参数 并重启docker
+
+​	2. 加入 swarm 集群 
+
+```shell
+#设置闲时 MGD 挖矿
 sudo python dockerConfig.py -all -pf -miner "mgd" -addr "MTzzXdhT3NDyfFLUL42bVYeewYpt8JSqAm" -revenue "MTzzXdhT3NDyfFLUL42bVYeewYpt8JSqAm" -join "SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377"
-#demo2
+#设置闲时 ETH 挖矿
 sudo python dockerConfig.py -all -pf -miner "eth" -addr "0xff6514c44f4D3AFeEFDFca7913D33Ec3a87747f3" -revenue "MTzzXdhT3NDyfFLUL42bVYeewYpt8JSqAm" -join "SWMTKN-1-0uau6cvrqjv90wx0ka4h5g04bqwe0t0lmy25secg8i81rg15uj-dcoko0h4rlfdnkw9kd5z7vsn4 49.234.37.251:2377"
 ```
 
--miner 当前支持 eth、mgd
+参数说明:
 
--addr 闲时挖矿地址
+- -miner  表示闲时挖矿类型，当前支持 eth、mgd
+- -addr   闲时挖矿地址
+- -revenue 挖矿收款地址
+- -join   主节点token
 
--revenue mgd收款地址
+注: 如果 一键脚本执行失败，可能是 docker 未启动或者出错，需要手动启动 docker，docker运行正常之后在执行一键脚本
 
--join 主节点token
+##### 4) 查看机器配置信息
+
+查看当前边缘节点矿机 docker 配置相关情况
 
 ```shell
 sudo python dockerConfig.py -load 
-
-#查看机器配置信息
 {
     "default-runtime": "nvidia", 
     "labels": [
@@ -159,5 +202,47 @@ sudo python dockerConfig.py -load
         }
     }
 }
-
 ```
+
+#### 附 常见问题
+
+1. 常看当前矿机是否在线
+
+   ```shell
+   #在 MassGrid docker 管理节点，即 服务端节点，通过 docker 相关 命令查看
+   sudo docker node ls
+   #该命令展示当前 docker 集群的机器状态， 如果 STATUS 列表示为
+   # READY 表示正常 
+   # DOWN 表示掉线
+   
+   ```
+
+2. 矿机节点掉线重新加入
+
+   ```shell
+   # 先强制离开集群 
+   sudo docker leave -f
+   # xxxxx表示具体token, 重新加入集群网络
+   sudo docker swarm join --token  xxxxx 
+   
+   ```
+
+3. 重启 docker
+
+   ```
+   systemctl start docker-cleanup.service
+   systemctl start docker
+   
+   ```
+
+4. 其他 docker 命令
+
+   ```
+   # docker 基本信息
+   sudo docker info
+   # docker 版本
+   sudo docker version
+   # 更多命令使用 
+   sudo docker help
+   
+   ```
