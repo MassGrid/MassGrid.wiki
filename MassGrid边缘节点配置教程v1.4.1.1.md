@@ -104,7 +104,7 @@ Server:
 ##### 1) 下载一键配置脚本
 
 ```shell
-wget https://raw.githubusercontent.com/MassGrid/DockerImageBase/master/dockerConf.py
+wget https://raw.githubusercontent.com/MassGrid/DockerImageBase/master/dockerConfig.py
 wget https://raw.githubusercontent.com/wanyvic/DockerImageBase/master/setDockerToken.sh
 chmod +x setDockerToken.sh
 ```
