@@ -225,7 +225,7 @@ sudo python dockerConfig.py -load
 
    ```shell
    # 先强制离开集群 
-   sudo docker leave -f
+   sudo docker swarm leave -f
    # xxxxx表示具体token, 重新加入集群网络
    sudo docker swarm join --token  xxxxx 
    ```
